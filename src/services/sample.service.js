@@ -2,10 +2,10 @@ const Sample = require('../models/sample.model');
 
 async function saveSample(sampleData) {
 
-    // TODO 1: Almacenar la muestra en MongoDB.
+    // Mongoose valida el documento antes de insertarlo.
     const sample = await Sample.create(sampleData);
 
-    // TODO 2: Devolver el documento almacenado.
+    // Incluye _id, createdAt y updatedAt generados al guardar.
     return sample;
 }
 

@@ -18,11 +18,11 @@ async function createSample(req, res) {
 
     try {
 
-        // Obtener las features
-        const features = await kunnaService.getFeatures();
+        // Obtener el vector y sus metadatos de trazabilidad.
+        const sampleData = await kunnaService.acquireSample();
 
         // Almacenar la muestra
-        const sample = await sampleService.saveSample(features);
+        const sample = await sampleService.saveSample(sampleData);
 
         // Construir la respuesta según el contrato
         res.status(201).json({
@@ -34,16 +34,12 @@ async function createSample(req, res) {
 
     } catch (error) {
 
-        if (error.code === 'NOT_IMPLEMENTED') {
-            return res.status(501).json({
-                message: error.message
-            });
-        }
+        console.error('Error al adquirir o guardar la muestra:', error.message);
 
-        console.error(error);
-
-        res.status(500).json({
-            message: 'Internal server error'
+        res.status(error.status || 500).json({
+            message: error.status === 502 || error.status === 504
+                ? error.message
+                : 'Internal server error'
         });
     }
 }
