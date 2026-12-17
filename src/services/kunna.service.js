@@ -3,19 +3,17 @@ async function getFeatures() {
     // TODO 1: Obtener los datos desde KUNNA.
 
     // TODO 2: Procesar los datos recibidos.
+    const measurements = processMeasurements(data);
 
     // TODO 3: Construir el vector de siete features.
-
-    // TODO 4: Devolver el vector.
-
-    const error = new Error(
-        'KUNNA service is not implemented'
+    const features = buildFeatures(
+    measurements,
+    timeRange.predictionDate
     );
-
-    error.code = 'NOT_IMPLEMENTED';
-
-    throw error;
+    // TODO 4: Devolver el vector.
+    return features;
 }
+
 
 module.exports = {
     getFeatures
